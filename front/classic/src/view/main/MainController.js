@@ -109,6 +109,15 @@ Ext.define('CalculadoraApp.view.main.MainController', {
             return;
         }
 
+        // MODIFICACIÓN: Permite usar '-' como negación después de un operador.
+        if (expression.length === 2 && operator === '-') {
+            if (String(expression[0]) === displayValue) {
+                vm.set('displayValue', '-');
+                return;
+            }
+        }
+        // FIN MODIFICACIÓN
+
         if (expression.length === 2 && String(expression[0]) !== displayValue) {
 
             const fullExpression = [expression[0], expression[1], parseFloat(displayValue)];

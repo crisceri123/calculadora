@@ -13,17 +13,15 @@ Ext.define('CalculadoraApp.view.main.Main', {
     },
     
     layout: 'center', 
-    style: {
-        'background-color': '#f0f0f0' 
-    },
-
+    cls: 'app-main-bg', 
+    
     items: [{
         xtype: 'container',
         cls: 'calculator-container', 
-        style: {
+        style: { 
             'margin': '20px auto', 
-            'max-width': '400px',  
-            'background-color': '#fff',
+            'max-width': '400px',   
+            'background-color':'#08f3c0',
             'border-radius': '8px',
             'padding': '10px',
             'box-shadow': '0 4px 12px rgba(0,0,0,0.1)'
@@ -62,34 +60,29 @@ Ext.define('CalculadoraApp.view.main.Main', {
                 handler: 'onButtonClick'
             },
             items: [
-                // Fila 1: Funciones
                 { text: 'AC', action: 'clear', cls: 'operator-function' },
                 { text: '+/-', action: 'toggleSign', cls: 'operator-function' },
                 { text: '%', action: 'percent', cls: 'operator-function' },
                 { text: '/', action: 'operator', cls: 'operator-op' }, 
                 
-                // Fila 2: 7, 8, 9, x
                 { text: '7', action: 'number', cls: 'number-button' },
                 { text: '8', action: 'number', cls: 'number-button' },
                 { text: '9', action: 'number', cls: 'number-button' },
                 { text: 'x', action: 'operator', cls: 'operator-op' }, 
                 
-                // Fila 3: 4, 5, 6, -
                 { text: '4', action: 'number', cls: 'number-button' },
                 { text: '5', action: 'number', cls: 'number-button' },
                 { text: '6', action: 'number', cls: 'number-button' },
                 { text: '-', action: 'operator', cls: 'operator-op' }, 
                 
-                // Fila 4: 1, 2, 3, +
                 { text: '1', action: 'number', cls: 'number-button' },
-                { text: '2', action: 'number', cls: 'number-button' },
+                { text: '2', 'action': 'number', cls: 'number-button' },
                 { text: '3', action: 'number', cls: 'number-button' },
                 { text: '+', action: 'operator', cls: 'operator-op' }, 
                 
-                // Fila 5: 0, ., =
                 { text: '0', action: 'number', colspan: 2, cls: 'number-button' },
                 { text: '.', action: 'decimal', cls: 'number-button' },
-                { text: '=', action: 'calculate', cls: 'calculate-button' } // CALCULAR
+                { text: '=', action: 'calculate', cls: 'calculate-button' }
             ]
         }, {
             xtype: 'button',
@@ -99,27 +92,6 @@ Ext.define('CalculadoraApp.view.main.Main', {
             height: 40,
             ui: 'action' 
         }]
-    }],
-    
-    html: [
-        '<style>',
-        '.operator-op { background-color: #3f51b5; border-color: #303f9f; font-weight: bold; }',
-        '.operator-op:hover { background-color: #303f9f; }',
-        
-        '.operator-function { background-color: #bbdefb; border-color: #90caf9; }',
-        '.operator-function:hover { background-color: #90caf9; }',
+    }]
 
-        '.number-button { background-color: #e3f2fd; font-weight: bold; border-color: #bbdefb; }',
-        '.number-button:hover { background-color: #bbdefb; }',
-
-        '.calculate-button { background-color: #03a9f4; border-color: #0288d1; }',
-        '.calculate-button:hover { background-color: #0288d1; }',
-        
-        '.operator-op .x-btn-inner, .operator-function .x-btn-inner, .number-button .x-btn-inner, .calculate-button .x-btn-inner {',
-        '    color: black !important;',
-        '}',
-
-        '.x-table-layout-cell .x-btn { width: 95%; }',
-        '</style>'
-    ].join('')
 });
